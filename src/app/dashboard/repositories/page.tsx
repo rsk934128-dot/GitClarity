@@ -1,18 +1,39 @@
+'use client';
+
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { GitMerge, RefreshCw, Link as LinkIcon, Lock } from "lucide-react";
+import { GitMerge, RefreshCw, Link as LinkIcon, Lock, Unlock, ShieldCheck, ShieldAlert } from "lucide-react";
+import { useEffect, useState } from "react";
+import { type Repository } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
+import Link from "next/link";
+import { formatDistanceToNow } from "date-fns";
 
-async function getRepositories() {
-  // In a real app, you would fetch this from your database
-  // For now, we return an empty array
-  return [];
-}
+export default function RepositoriesPage() {
+    const [repos, setRepos] = useState<Repository[]>([]);
+    const [loading, setLoading] = useState(true);
 
+    async function fetchRepositories() {
+        setLoading(true);
+        try {
+            const response = await fetch('/api/github/repos');
+            if (!response.ok) {
+                throw new Error('Failed to fetch repositories');
+            }
+            const data = await response.json();
+            setRepos(data.repos);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            setLoading(false);
+        }
+    }
 
-export default async function RepositoriesPage() {
-    const repos = await getRepositories();
+    useEffect(() => {
+        fetchRepositories();
+    }, []);
 
     return (
         <div>
@@ -21,8 +42,8 @@ export default async function RepositoriesPage() {
                     <h1 className="text-3xl font-headline font-bold">Repositories</h1>
                     <p className="text-muted-foreground">Connect and manage your GitHub repositories.</p>
                 </div>
-                <Button>
-                    <RefreshCw className="mr-2 h-4 w-4" />
+                <Button onClick={fetchRepositories} disabled={loading}>
+                    <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                     Sync Repositories
                 </Button>
             </div>
@@ -31,11 +52,17 @@ export default async function RepositoriesPage() {
                 <CardHeader>
                     <CardTitle>Your Connected Repositories</CardTitle>
                     <CardDescription>
-                        {repos.length > 0 ? `You have ${repos.length} repositories connected.` : 'You have no repositories connected yet.'}
+                        {loading ? 'Loading repositories...' : repos.length > 0 ? `You have ${repos.length} repositories connected.` : 'You have no repositories connected yet.'}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                   {repos.length > 0 ? (
+                   {loading ? (
+                    <div className="space-y-4">
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                    </div>
+                   ) : repos.length > 0 ? (
                      <Table>
                         <TableHeader>
                             <TableRow>
@@ -46,7 +73,28 @@ export default async function RepositoriesPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {/* Map over repos here */}
+                            {repos.map((repo) => (
+                                <TableRow key={repo.id}>
+                                    <TableCell className="font-medium">
+                                        <div className="flex items-center gap-2">
+                                            <GitMerge className="h-4 w-4 text-muted-foreground" />
+                                            <a href={repo.htmlUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{repo.fullName}</a>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge variant={repo.private ? "secondary" : "outline"} className="gap-1.5">
+                                            {repo.private ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                                            {repo.private ? 'Private' : 'Public'}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        {repo.lastScan ? formatDistanceToNow(new Date(repo.lastScan), { addSuffix: true }) : 'Never'}
+                                    </TableCell>
+                                    <TableCell className="text-right">
+                                        <Button variant="ghost" size="sm">Manage</Button>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
                         </TableBody>
                     </Table>
                    ) : (
