@@ -21,6 +21,7 @@ import {
   Settings,
   LogOut,
   Map,
+  DollarSign,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 
@@ -30,6 +31,7 @@ const menuItems = [
   { href: '/dashboard/insights', label: 'AI Insights', icon: Bot },
   { href: '/dashboard/team', label: 'Team', icon: Users },
   { href: '/dashboard/roadmap', label: 'Roadmap', icon: Map },
+  { href: '/dashboard/valuation', label: 'Valuation', icon: DollarSign },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
