@@ -7,9 +7,9 @@ export interface User {
 
 export interface Team {
   id: string;
-  name: string;
+  name:string;
   ownerId: string;
-  members: string[];
+  members: string[]; // Array of user IDs
   createdAt: Date;
 }
 

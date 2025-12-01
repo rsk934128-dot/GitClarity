@@ -2,6 +2,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { EncryptJWT, jwtDecrypt } from 'jose';
 import type { User } from './types';
+import type { NextRequest } from 'next/server';
 
 const secretKey = process.env.SESSION_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
@@ -36,6 +37,23 @@ export async function getSession(): Promise<User | null> {
     return null;
   }
 }
+
+export async function getSessionFromRequest(req: NextRequest): Promise<User | null> {
+  const sessionCookie = req.cookies.get('session')?.value;
+  if (!sessionCookie) {
+    return null;
+  }
+  try {
+    const { payload } = await jwtDecrypt(sessionCookie, encodedKey, {
+      clockTolerance: 15,
+    });
+    return payload.user as User;
+  } catch (error) {
+    console.error('Failed to decrypt session from request:', error);
+    return null;
+  }
+}
+
 
 export async function deleteSession() {
   cookies().delete('session');
