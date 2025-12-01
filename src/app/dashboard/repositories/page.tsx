@@ -27,7 +27,7 @@ function RepositoriesSkeleton() {
                     <TableRow key={i}>
                         <TableCell>
                             <div className="flex items-center gap-2">
-                                <Skeleton className="h-4 w-4" />
+                                <GitMerge className="h-4 w-4 text-muted-foreground" />
                                 <Skeleton className="h-4 w-[250px]" />
                             </div>
                         </TableCell>
@@ -89,7 +89,7 @@ export default function RepositoriesPage() {
                 <CardHeader>
                     <CardTitle>Your Connected Repositories</CardTitle>
                     <CardDescription>
-                        {loading ? 'Loading repositories...' : repos.length > 0 ? `You have ${repos.length} repositories connected.` : 'You have no repositories connected yet.'}
+                        {loading ? 'Loading your repositories from GitHub...' : repos.length > 0 ? `You have ${repos.length} repositories connected.` : 'You have no repositories connected yet.'}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -134,10 +134,16 @@ export default function RepositoriesPage() {
                         </TableBody>
                     </Table>
                    ) : (
-                    <div className="text-center py-12 border-2 border-dashed rounded-lg">
+                    <div className="text-center py-20 border-2 border-dashed rounded-lg">
                         <GitMerge className="mx-auto h-12 w-12 text-muted-foreground" />
-                        <h3 className="mt-4 text-lg font-medium">No Repositories Found</h3>
-                        <p className="mt-1 text-sm text-muted-foreground">Click "Sync Repositories" to connect your first one.</p>
+                        <h3 className="mt-4 text-lg font-headline font-semibold">No Repositories Found</h3>
+                        <p className="mt-2 text-sm text-muted-foreground">
+                            It seems you haven't connected any repositories yet.
+                        </p>
+                        <Button onClick={fetchRepositories} disabled={loading} className="mt-6">
+                            <RefreshCw className={`mr-2 h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+                            Sync with GitHub
+                        </Button>
                     </div>
                    )}
                 </CardContent>
