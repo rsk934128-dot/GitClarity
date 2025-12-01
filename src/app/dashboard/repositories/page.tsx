@@ -4,12 +4,49 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { GitMerge, RefreshCw, Link as LinkIcon, Lock, Unlock, ShieldCheck, ShieldAlert } from "lucide-react";
+import { GitMerge, RefreshCw, Link as LinkIcon, Lock, Unlock, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { type Repository } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
+
+function RepositoriesSkeleton() {
+    return (
+        <Table>
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Name</TableHead>
+                    <TableHead>Visibility</TableHead>
+                    <TableHead>Last Scan</TableHead>
+                    <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {[...Array(3)].map((_, i) => (
+                    <TableRow key={i}>
+                        <TableCell>
+                            <div className="flex items-center gap-2">
+                                <Skeleton className="h-4 w-4" />
+                                <Skeleton className="h-4 w-[250px]" />
+                            </div>
+                        </TableCell>
+                        <TableCell>
+                            <Skeleton className="h-6 w-[80px]" />
+                        </TableCell>
+                        <TableCell>
+                            <Skeleton className="h-4 w-[100px]" />
+                        </TableCell>
+                        <TableCell className="text-right">
+                             <Skeleton className="h-8 w-[80px] ml-auto" />
+                        </TableCell>
+                    </TableRow>
+                ))}
+            </TableBody>
+        </Table>
+    )
+}
+
 
 export default function RepositoriesPage() {
     const [repos, setRepos] = useState<Repository[]>([]);
@@ -57,11 +94,7 @@ export default function RepositoriesPage() {
                 </CardHeader>
                 <CardContent>
                    {loading ? (
-                    <div className="space-y-4">
-                        <Skeleton className="h-12 w-full" />
-                        <Skeleton className="h-12 w-full" />
-                        <Skeleton className="h-12 w-full" />
-                    </div>
+                    <RepositoriesSkeleton />
                    ) : repos.length > 0 ? (
                      <Table>
                         <TableHeader>
@@ -78,11 +111,14 @@ export default function RepositoriesPage() {
                                     <TableCell className="font-medium">
                                         <div className="flex items-center gap-2">
                                             <GitMerge className="h-4 w-4 text-muted-foreground" />
-                                            <a href={repo.htmlUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{repo.fullName}</a>
+                                            <a href={repo.htmlUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:underline">
+                                                {repo.fullName}
+                                                <ExternalLink className="h-3 w-3 text-muted-foreground" />
+                                            </a>
                                         </div>
                                     </TableCell>
                                     <TableCell>
-                                        <Badge variant={repo.private ? "secondary" : "outline"} className="gap-1.5">
+                                        <Badge variant={repo.private ? "secondary" : "outline"} className="gap-1.5 items-center">
                                             {repo.private ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
                                             {repo.private ? 'Private' : 'Public'}
                                         </Badge>
