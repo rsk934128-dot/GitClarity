@@ -1,5 +1,55 @@
-# Firebase Studio
+# GitClarity
 
-This is a NextJS starter in Firebase Studio.
+GitClarity is an AI-powered platform designed to provide deep insights into your GitHub repositories. It helps you understand repository health, team productivity, and code quality through advanced analytics and AI-generated summaries.
 
-To get started, take a look at src/app/page.tsx.
+This project is built with Next.js, TypeScript, Tailwind CSS, ShadCN UI, Firebase, and Genkit for AI features.
+
+## Current Status & Capabilities
+
+Our application has a solid foundation and several core features are already implemented.
+
+### What's Working:
+
+-   **GitHub Authentication:** Secure user login and logout via GitHub OAuth.
+-   **Dashboard:** A fully functional and responsive dashboard layout with a sidebar, header, and user profile management.
+-   **Repository Syncing:** Users can connect their GitHub accounts and sync their repositories. The app displays a list of repositories, including their names and visibility (Public/Private).
+-   **Team Management:** A basic team view is available, showing the members of the user's default team.
+-   **Professional UI:**
+    -   A premium dark theme with custom fonts (`Space Grotesk`, `Inter`) is implemented.
+    -   The repositories page features a skeleton loader for loading states and an elegant empty state.
+    -   A beautiful landing page with an auto-playing carousel showcases the app's features.
+-   **Product Roadmap:** A dedicated page outlines the future vision and development phases of the project.
+
+## Future Roadmap
+
+We have a clear and ambitious roadmap to evolve GitClarity into a comprehensive SaaS product.
+
+### What's Next:
+
+1.  **Complete UI Polish (Phase-A):**
+    -   Implement a "Manage" drawer for detailed repository actions.
+    -   Enhance sidebar navigation with better active state indicators and hover effects.
+    -   Add subtle micro-interactions and animations across the app for a smoother user experience.
+
+2.  **Build the Analytics Engine (Phase-B):**
+    -   Develop a backend API to scan repositories (analyze commits, PRs, issues).
+    -   Set up the database to store and manage the analytics data.
+    -   Create a rich analytics dashboard with charts and graphs for commit velocity, PR merge time, issue age, etc.
+
+3.  **Integrate AI Insights (Phase-C):**
+    -   Leverage Generative AI (Genkit with Gemini) to provide an overall "Repo Health Score".
+    -   Generate automated code review summaries and actionable recommendations for improvement.
+
+4.  **Automation & SaaS Launch (Phase-D & E):**
+    -   Implement automated features like weekly email reports and alerts.
+    -   Introduce a billing system (e.g., Stripe) and multiple pricing plans to launch as a full-fledged SaaS product.
+
+---
+
+To get started with development, run the app locally:
+
+```bash
+npm run dev
+```
+
+And open your browser to `http://localhost:9002`.
