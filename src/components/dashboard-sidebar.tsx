@@ -20,7 +20,7 @@ import {
   Users,
   Settings,
   LogOut,
-  Github,
+  Map,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 
@@ -29,6 +29,7 @@ const menuItems = [
   { href: '/dashboard/repositories', label: 'Repositories', icon: GitMerge },
   { href: '/dashboard/insights', label: 'AI Insights', icon: Bot },
   { href: '/dashboard/team', label: 'Team', icon: Users },
+  { href: '/dashboard/roadmap', label: 'Roadmap', icon: Map },
   { href: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
