@@ -4,12 +4,18 @@ import { getSession } from './lib/session';
 
 export async function middleware(request: NextRequest) {
   const session = await getSession();
+  const pathname = request.nextUrl.pathname;
 
-  if (!session && request.nextUrl.pathname.startsWith('/dashboard')) {
-    return NextResponse.redirect(new URL('/', request.url));
+  const isAuthPage = pathname === '/login';
+  const isDashboardPath = pathname.startsWith('/dashboard');
+
+  // If user is not logged in, and tries to access a protected route, redirect to login
+  if (!session && isDashboardPath) {
+    return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  if (session && request.nextUrl.pathname === '/') {
+  // If user is logged in, prevent them from accessing login page or landing page
+  if (session && (isAuthPage || pathname === '/')) {
      return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 

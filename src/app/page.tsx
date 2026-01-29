@@ -45,7 +45,7 @@ export default function Home() {
           <span className="font-headline">GitClarity</span>
         </Link>
         <Button asChild variant="ghost">
-          <Link href="/api/auth/github/login">Login</Link>
+          <Link href="/login">Login</Link>
         </Button>
       </header>
       <main className="flex-1">
