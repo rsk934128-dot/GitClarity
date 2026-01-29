@@ -4,12 +4,22 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { GitMerge, RefreshCw, Link as LinkIcon, Lock, Unlock, ExternalLink } from "lucide-react";
+import { GitMerge, RefreshCw, Link as LinkIcon, Lock, Unlock, ExternalLink, Zap, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { type Repository } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Separator } from "@/components/ui/separator";
 
 function RepositoriesSkeleton() {
     return (
@@ -128,7 +138,61 @@ export default function RepositoriesPage() {
                                     {repo.lastScan ? formatDistanceToNow(new Date(repo.lastScan), { addSuffix: true }) : 'Never'}
                                 </TableCell>
                                 <TableCell className="text-right">
-                                    <Button variant="ghost" size="sm">Manage</Button>
+                                    <Sheet>
+                                        <SheetTrigger asChild>
+                                            <Button variant="ghost" size="sm">Manage</Button>
+                                        </SheetTrigger>
+                                        <SheetContent>
+                                            <SheetHeader>
+                                                <SheetTitle className="truncate pr-8">{repo.name}</SheetTitle>
+                                                <SheetDescription>
+                                                     <a href={repo.htmlUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline text-muted-foreground truncate">
+                                                        <span>{repo.fullName}</span>
+                                                        <ExternalLink className="h-3 w-3 flex-shrink-0" />
+                                                    </a>
+                                                </SheetDescription>
+                                            </SheetHeader>
+                                            <div className="py-6 space-y-6">
+                                                <div>
+                                                    <h4 className="text-sm font-medium text-muted-foreground mb-2">Details</h4>
+                                                    <div className="space-y-3 text-sm">
+                                                        <div className="flex justify-between items-center">
+                                                            <span className="text-muted-foreground">Visibility</span>
+                                                            <Badge variant={repo.private ? "secondary" : "outline"} className="gap-1.5 items-center">
+                                                                {repo.private ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
+                                                                {repo.private ? 'Private' : 'Public'}
+                                                            </Badge>
+                                                        </div>
+                                                        <div className="flex justify-between items-center">
+                                                            <span className="text-muted-foreground">Connected</span>
+                                                            <span>{formatDistanceToNow(new Date(repo.connectedAt), { addSuffix: true })}</span>
+                                                        </div>
+                                                        <div className="flex justify-between items-center">
+                                                            <span className="text-muted-foreground">Last Scan</span>
+                                                            <span>{repo.lastScan ? formatDistanceToNow(new Date(repo.lastScan), { addSuffix: true }) : 'Never'}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <Separator />
+                                                <div>
+                                                    <h4 className="text-sm font-medium text-muted-foreground mb-3">Actions</h4>
+                                                    <div className="grid gap-2">
+                                                        <Button variant="outline">
+                                                            <Zap className="mr-2 h-4 w-4" />
+                                                            Trigger Repository Scan
+                                                        </Button>
+                                                        <Button variant="destructive" disabled>
+                                                            <Trash2 className="mr-2 h-4 w-4" />
+                                                            Disconnect Repository
+                                                        </Button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <SheetFooter>
+                                                <p className="text-xs text-muted-foreground">Repo ID: {repo.id}</p>
+                                            </SheetFooter>
+                                        </SheetContent>
+                                    </Sheet>
                                 </TableCell>
                             </TableRow>
                         ))}
