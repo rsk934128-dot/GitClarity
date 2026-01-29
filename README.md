@@ -1,5 +1,7 @@
 # GitClarity
 
+![GitClarity Hero Image](https://placehold.co/1200x630/262a33/1caffc?text=GitClarity&font=spacegrotesk)
+
 GitClarity is an AI-powered platform designed to provide deep insights into your GitHub repositories. It helps you understand repository health, team productivity, and code quality through advanced analytics and AI-generated summaries.
 
 This project is built with Next.js, TypeScript, Tailwind CSS, ShadCN UI, Firebase, and Genkit for AI features.
@@ -19,6 +21,9 @@ Our application has a solid foundation and several core features are already imp
     -   The repositories page features a skeleton loader for loading states and an elegant empty state.
     -   A beautiful landing page with an auto-playing carousel showcases the app's features.
 -   **Strategic Pages:** Dedicated pages for the `Product Roadmap` and potential `Project Valuation` are included, showing clear future vision.
+
+![Dashboard Screenshot](https://placehold.co/800x450/262a33/e0f2fe?text=App+Dashboard+Screenshot)
+*A placeholder for your app's dashboard screenshot.*
 
 ## Future Roadmap
 
@@ -43,6 +48,9 @@ We have a clear and ambitious roadmap to evolve GitClarity into a comprehensive 
     -   Implement automated features like weekly email reports and alerts.
     -   Introduce a billing system (e.g., Stripe) and multiple pricing plans to launch as a full-fledged SaaS product.
 
+![Roadmap Diagram](https://placehold.co/800x300/262a33/e0f2fe?text=Roadmap+Diagram)
+*A placeholder for a roadmap visualization.*
+
 ## Monetization Strategy & Valuation
 
 The primary way GitClarity will generate income is by operating as a Software-as-a-Service (SaaS) product with a subscription-based model. Here's how we can approach monetization:
@@ -55,6 +63,9 @@ The primary way GitClarity will generate income is by operating as a Software-as
     -   **Team/Enterprise:** For larger organizations, featuring team-level insights, advanced collaboration tools, and priority support.
 -   **Selling the Project:** The project itself has inherent value. Based on its current state (a professional, pre-revenue prototype), its market value is estimated between **$2,500 – $6,000 USD**.
 -   **Value Growth:** By completing the **Analytics Engine (Phase-B)** and **AI Insights (Phase-C)**, the project's value could increase significantly to the **$25,000 – $80,000 USD** range, as it would then fall into the high-demand "AI Developer Tool" category.
+
+![Valuation Growth Chart](https://placehold.co/800x300/262a33/e0f2fe?text=Valuation+Growth)
+*A placeholder for a valuation growth chart.*
 
 The ultimate goal is to build a recurring revenue stream (MRR) by providing continuous value to developers and engineering teams.
 
