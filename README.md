@@ -6,7 +6,7 @@ This project is built with Next.js, TypeScript, Tailwind CSS, ShadCN UI, Firebas
 
 ## Current Status & Capabilities
 
-Our application has a solid foundation and several core features are already implemented.
+Our application has a solid foundation and several core features are already implemented. With its current capabilities, you can already demonstrate a professional, working prototype to potential users or buyers.
 
 ### What's Working:
 
@@ -18,18 +18,17 @@ Our application has a solid foundation and several core features are already imp
     -   A premium dark theme with custom fonts (`Space Grotesk`, `Inter`) is implemented.
     -   The repositories page features a skeleton loader for loading states and an elegant empty state.
     -   A beautiful landing page with an auto-playing carousel showcases the app's features.
--   **Product Roadmap:** A dedicated page outlines the future vision and development phases of the project.
+-   **Strategic Pages:** Dedicated pages for the `Product Roadmap` and potential `Project Valuation` are included, showing clear future vision.
 
 ## Future Roadmap
 
-We have a clear and ambitious roadmap to evolve GitClarity into a comprehensive SaaS product.
+We have a clear and ambitious roadmap to evolve GitClarity into a comprehensive SaaS product. The next steps are focused on building the core value proposition.
 
 ### What's Next:
 
 1.  **Complete UI Polish (Phase-A):**
     -   Implement a "Manage" drawer for detailed repository actions.
-    -   Enhance sidebar navigation with better active state indicators and hover effects.
-    -   Add subtle micro-interactions and animations across the app for a smoother user experience.
+    -   Enhance sidebar navigation and add subtle micro-interactions for a smoother user experience.
 
 2.  **Build the Analytics Engine (Phase-B):**
     -   Develop a backend API to scan repositories (analyze commits, PRs, issues).
@@ -43,6 +42,21 @@ We have a clear and ambitious roadmap to evolve GitClarity into a comprehensive 
 4.  **Automation & SaaS Launch (Phase-D & E):**
     -   Implement automated features like weekly email reports and alerts.
     -   Introduce a billing system (e.g., Stripe) and multiple pricing plans to launch as a full-fledged SaaS product.
+
+## Monetization Strategy & Valuation
+
+The primary way GitClarity will generate income is by operating as a Software-as-a-Service (SaaS) product with a subscription-based model. Here's how we can approach monetization:
+
+### Revenue Model:
+
+-   **Tiered Subscription Plans:** After completing Phase D, we can introduce pricing tiers like:
+    -   **Free/Hobby:** For individual developers with a limited number of private repositories.
+    -   **Pro:** For professional developers and small teams, offering advanced analytics and more integrations.
+    -   **Team/Enterprise:** For larger organizations, featuring team-level insights, advanced collaboration tools, and priority support.
+-   **Selling the Project:** The project itself has inherent value. Based on its current state (a professional, pre-revenue prototype), its market value is estimated between **$2,500 – $6,000 USD**.
+-   **Value Growth:** By completing the **Analytics Engine (Phase-B)** and **AI Insights (Phase-C)**, the project's value could increase significantly to the **$25,000 – $80,000 USD** range, as it would then fall into the high-demand "AI Developer Tool" category.
+
+The ultimate goal is to build a recurring revenue stream (MRR) by providing continuous value to developers and engineering teams.
 
 ---
 
