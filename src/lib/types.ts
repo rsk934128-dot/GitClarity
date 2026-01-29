@@ -38,3 +38,11 @@ export interface GhRepo {
   // other fields from github api
   [key: string]: any;
 }
+
+export interface RepoAnalysis {
+  id: string;
+  repoId: string;
+  healthScore: number;
+  insights: string;
+  analyzedAt: Date;
+}

@@ -4,11 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { GitMerge, RefreshCw, Link as LinkIcon, Lock, Unlock, ExternalLink, Zap, Trash2 } from "lucide-react";
+import { GitMerge, RefreshCw, Lock, Unlock, ExternalLink, Zap, Trash2, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { type Repository } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
-import Link from "next/link";
 import { formatDistanceToNow } from "date-fns";
 import {
   Sheet,
@@ -20,6 +19,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
 
 function RepositoriesSkeleton() {
     return (
@@ -63,6 +63,8 @@ function RepositoriesSkeleton() {
 export default function RepositoriesPage() {
     const [repos, setRepos] = useState<Repository[]>([]);
     const [loading, setLoading] = useState(true);
+    const [scanning, setScanning] = useState<Record<string, boolean>>({});
+    const { toast } = useToast();
 
     async function fetchRepositories() {
         setLoading(true);
@@ -75,6 +77,11 @@ export default function RepositoriesPage() {
             setRepos(data.repos);
         } catch (error) {
             console.error(error);
+             toast({
+                variant: "destructive",
+                title: "Error fetching repositories",
+                description: "Could not load your repositories from GitHub.",
+            });
         } finally {
             setLoading(false);
         }
@@ -83,6 +90,41 @@ export default function RepositoriesPage() {
     useEffect(() => {
         fetchRepositories();
     }, []);
+
+    async function handleScan(repoId: string) {
+        setScanning(prev => ({...prev, [repoId]: true}));
+        
+        try {
+            const response = await fetch(`/api/github/repos/${repoId}/scan`, {
+                method: 'POST'
+            });
+
+            if(!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || 'Scan failed');
+            }
+
+            const { lastScan } = await response.json();
+
+            setRepos(prevRepos => prevRepos.map(r => r.id === repoId ? {...r, lastScan: new Date(lastScan) } : r));
+            
+            toast({
+                title: "Scan Complete",
+                description: "Repository analysis has been successfully updated.",
+            });
+
+        } catch (error: any) {
+            console.error(error);
+            toast({
+                variant: "destructive",
+                title: "Scan Failed",
+                description: error.message || "An unexpected error occurred during the scan.",
+            });
+        } finally {
+            setScanning(prev => ({...prev, [repoId]: false}));
+        }
+    }
+
 
     const renderContent = () => {
         if (loading) {
@@ -177,8 +219,12 @@ export default function RepositoriesPage() {
                                                 <div>
                                                     <h4 className="text-sm font-medium text-muted-foreground mb-3">Actions</h4>
                                                     <div className="grid gap-2">
-                                                        <Button variant="outline">
-                                                            <Zap className="mr-2 h-4 w-4" />
+                                                        <Button variant="outline" onClick={() => handleScan(repo.id)} disabled={scanning[repo.id]}>
+                                                            {scanning[repo.id] ? (
+                                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                                            ) : (
+                                                                <Zap className="mr-2 h-4 w-4" />
+                                                            )}
                                                             Trigger Repository Scan
                                                         </Button>
                                                         <Button variant="destructive" disabled>
